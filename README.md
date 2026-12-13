@@ -31,7 +31,7 @@ A Destiny-inspired myth sci-fi action RPG set in 2378, when the Olympian gods re
 
 - `docs/DESIGN.md` — the original game design document
 - `prototype/index.html` — the first self-contained offline prototype (open it in any browser)
-- The full playable game export is added here as builds land.
+- `game/index.html` — the full playable game (Build 4, Web). Open it in any browser; saves are stored in your browser (localStorage).
 
 ## Credits
 
