@@ -7,7 +7,7 @@ A Destiny-inspired myth sci-fi action RPG set in 2378, when the Olympian gods re
 - **Creator & Executive Producer:** Stephen
 - **Studio:** Ninefold Forge
 - **Engine:** Worldroot Engine
-- **Current build:** v0.5.0-prealpha.5 · Build 5 "First Steps & Clockwork" · Build ID `TC-20261213-B5-LV1CRON`
+- **Current build:** v0.6.0-prealpha.6 · Build 6 "Twelvefold Reliquary"
 - **Play in the browser:** https://muse.ai/s/olympus-protocol-titan-conquest-xvxi718xmxjldxdd/YFPiYFXU5rAccrR64IQj06O-V_o5DnMDAwvAFATVnl0
 
 > Pre-alpha. Single-player vs AI. Online, chat, market, and leaderboards are local simulations until a real server exists. All art, music, names, and text in this project are original.
