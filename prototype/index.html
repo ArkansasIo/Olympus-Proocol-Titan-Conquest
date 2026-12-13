@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Titan Conquest — Destiny-Style Redesign Prototype</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;padding:0}
+body{background:#0b0f16;color:#e8e4d8;font-family:"Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;min-height:100vh;background-image:radial-gradient(1100px 520px at 75% -10%,#1d2b3f 0,transparent 60%),radial-gradient(800px 500px at 8% 110%,#2a2113 0,transparent 55%)}
+a{color:#d8b45a}button{font:inherit;cursor:pointer}
+.serif{font-family:Georgia,"Times New Roman",serif;letter-spacing:.14em}
+.gold{color:#d8b45a}.muted{color:#9aa3ad}.small{font-size:.82rem}
+/* title */
+#title{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;position:relative;overflow:hidden}
+#title .rings{position:absolute;width:min(88vw,720px);aspect-ratio:1;border:1px solid #d8b45a33;border-radius:50%;top:50%;left:50%;transform:translate(-50%,-58%)}
+#title .rings:before,#title .rings:after{content:"";position:absolute;border:1px solid #ffffff1f;border-radius:50%;inset:12%}
+#title .rings:after{inset:26%}
+#title h1{font-size:clamp(2rem,7vw,4.4rem);margin:.2em 0;color:#f2e7c8;text-shadow:0 2px 30px #000;position:relative}
+#title .sub{letter-spacing:.32em;text-transform:uppercase;color:#d8b45a;font-size:.8rem;position:relative}
+#title p{max-width:640px;line-height:1.65;color:#c9cfd6;position:relative}
+.diamond{display:inline-block;width:11px;height:11px;background:#d8b45a;transform:rotate(45deg);margin:0 10px;vertical-align:middle}
+.btn{background:transparent;border:1px solid #d8b45a;color:#f2e7c8;padding:12px 34px;letter-spacing:.25em;text-transform:uppercase;transition:.2s;position:relative}
+.btn:hover{background:#d8b45a;color:#14100a}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.btn.small{padding:7px 14px;font-size:.75rem}
+/* app chrome */
+#app{display:none;max-width:1240px;margin:0 auto;padding:0 16px 90px}
+header{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;justify-content:space-between;padding:16px 0 10px;border-bottom:1px solid #ffffff22}
+header .who{display:flex;align-items:center;gap:14px}
+.sigil{width:46px;height:46px;border:1px solid #d8b45a;transform:rotate(45deg);display:flex;align-items:center;justify-content:center;flex:none}
+.sigil span{transform:rotate(-45deg);font-size:20px;color:#d8b45a}
+header h2{margin:0;font-size:1.25rem;letter-spacing:.12em}
+.currencies{display:flex;flex-wrap:wrap;gap:8px}
+.cur{border:1px solid #ffffff2a;padding:5px 10px;font-size:.8rem;background:#ffffff08}
+.cur b{color:#f2e7c8}
+nav.tabs{display:flex;flex-wrap:wrap;gap:2px;margin:14px 0 18px}
+nav.tabs button{background:none;border:none;color:#9aa3ad;letter-spacing:.22em;text-transform:uppercase;font-size:.8rem;padding:10px 16px;border-bottom:2px solid transparent}
+nav.tabs button.active{color:#fff;border-bottom-color:#d8b45a}
+nav.tabs button:hover{color:#fff}
+.screen{display:none;animation:fade .25s ease}.screen.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1}}
+.panel{background:#121926cc;border:1px solid #ffffff1f;padding:18px}
+.panel h3{margin:.1em 0 .7em;letter-spacing:.2em;text-transform:uppercase;font-size:.9rem;color:#f2e7c8}
+.grid{display:grid;gap:16px}
+.g3{grid-template-columns:repeat(3,1fr)}.g2{grid-template-columns:repeat(2,1fr)}
+@media(max-width:900px){.g3{grid-template-columns:1fr 1fr}}
+@media(max-width:620px){.g3,.g2{grid-template-columns:1fr}nav.tabs button{padding:9px 9px;font-size:.7rem}}
+/* character */
+.charwrap{display:grid;grid-template-columns:230px 1fr 230px;gap:16px;align-items:start}
+@media(max-width:900px){.charwrap{grid-template-columns:1fr 1fr}.herofig{grid-column:1/-1;order:-1}}
+@media(max-width:520px){.charwrap{grid-template-columns:1fr}}
+.slot{display:flex;gap:10px;align-items:center;width:100%;text-align:left;background:#ffffff07;border:1px solid #ffffff1f;border-left:4px solid #888;color:#e8e4d8;padding:9px 11px;margin-bottom:9px}
+.slot:hover{background:#ffffff12}.slot .ic{font-size:1.25rem;width:30px;text-align:center;flex:none}
+.slot .nm{font-weight:600;font-size:.9rem}.slot .mt{font-size:.72rem;color:#9aa3ad;text-transform:uppercase;letter-spacing:.08em}
+.slot .pw{margin-left:auto;font-size:1.05rem;color:#f2e7c8}
+.r-Common{border-left-color:#b8b8b8}.r-Uncommon{border-left-color:#5fae5f}.r-Rare{border-left-color:#4a86c8}
+.r-Epic{border-left-color:#9b59c9}.r-Legendary{border-left-color:#d8b45a}.r-Mythical{border-left-color:#e0532f}.r-Unique{border-left-color:#fff3d6}
+.herofig{text-align:center;padding:10px 6px}
+.herofig svg{max-width:250px;width:80%;height:auto}
+.power{font-size:2.6rem;color:#f2e7c8;line-height:1}
+.stat{margin:9px 0}.stat .lab{display:flex;justify-content:space-between;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase}
+.bar{height:6px;background:#ffffff1a;margin-top:4px}.bar i{display:block;height:100%;background:linear-gradient(90deg,#8a6d2f,#d8b45a)}
+.pips{letter-spacing:3px;color:#d8b45a;font-size:.65rem}
+.ability{display:flex;gap:12px;padding:10px 0;border-bottom:1px solid #ffffff14}
+.ability .dia{flex:none;width:38px;height:38px;border:1px solid #d8b45a88;transform:rotate(45deg);display:flex;align-items:center;justify-content:center}
+.ability .dia span{transform:rotate(-45deg)}
+.ability h4{margin:0 0 3px;font-size:.95rem}.ability p{margin:0;color:#aeb6bf;font-size:.86rem;line-height:1.5}
+/* director */
+.map{position:relative;min-height:430px;overflow:hidden;background:radial-gradient(600px 340px at 50% 55%,#18263c 0,#0b0f16 70%)}
+.orbit{position:absolute;border:1px solid #ffffff14;border-radius:50%;left:50%;top:55%;transform:translate(-50%,-50%)}
+.planet{position:absolute;transform:translate(-50%,-50%);background:none;border:none;color:#e8e4d8;text-align:center;padding:4px}
+.planet .orb{display:block;border-radius:50%;margin:0 auto 5px;border:1px solid #ffffff44;box-shadow:0 0 22px #000 inset}
+.planet .pn{font-size:.72rem;letter-spacing:.22em;text-transform:uppercase}
+.planet.sel .pn{color:#d8b45a}.planet.sel .orb{outline:1px solid #d8b45a;outline-offset:4px}
+.planet:hover .pn{color:#fff}
+.tag{display:inline-block;border:1px solid #d8b45a66;color:#e9d9ac;padding:2px 8px;font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;margin:0 6px 6px 0}
+.kv{display:flex;justify-content:space-between;gap:14px;padding:7px 0;border-bottom:1px solid #ffffff12;font-size:.9rem}
+.kv span:first-child{color:#9aa3ad}
+/* inventory / quests / activities */
+.card{background:#ffffff07;border:1px solid #ffffff1f;padding:14px;text-align:left;color:#e8e4d8;width:100%}
+.card:hover{background:#ffffff10}.card h4{margin:.2em 0}.card p{color:#aeb6bf;font-size:.87rem;line-height:1.55;margin:.4em 0}
+.progress{height:8px;background:#ffffff1a;margin:8px 0}.progress i{display:block;height:100%;background:#d8b45a}
+#detail{position:fixed;inset:0;background:#05070bd9;display:none;align-items:center;justify-content:center;padding:18px;z-index:50}
+#detail.open{display:flex}
+#detail .box{max-width:560px;width:100%;max-height:88vh;overflow:auto;background:#131b29;border:1px solid #d8b45a55;padding:24px}
+#detail h3{margin:.1em 0;font-size:1.5rem}
+.perk{border-left:2px solid #d8b45a;padding:4px 0 4px 12px;margin:10px 0}.perk b{display:block}.perk span{color:#aeb6bf;font-size:.88rem;line-height:1.5}
+.lore{font-style:italic;color:#cbbd93;line-height:1.6}
+#log{background:#05080e;border:1px solid #ffffff1f;padding:12px;height:190px;overflow:auto;font-size:.88rem;line-height:1.65}
+#log .crit{color:#ffd76a}#log .loot{color:#9fe8a8}#log .hurt{color:#ff9a8a}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+select,input[type=range]{accent-color:#d8b45a;background:#121926;color:#e8e4d8;border:1px solid #ffffff33;padding:6px}
+footer{color:#6d7681;font-size:.78rem;text-align:center;padding:26px 10px;line-height:1.7}
+.switch{display:flex;gap:10px;align-items:center;margin:12px 0}
+</style></head><body>
+
+<section id="title">
+  <div class="rings"></div>
+  <div class="sub">Generation Season 4 &nbsp;·&nbsp; The year is 2378</div>
+  <h1 class="serif">TITAN<br>CONQUEST</h1>
+  <div><span class="diamond"></span><span class="gold" style="font-size:1.3rem">Ψ</span><span class="diamond"></span></div>
+  <p>The gods of Olympus have returned and challenged Earth. Bound to stolen
+  Aether and watched over by an Oracle Shard, you are a Hero — the only soldier
+  who can die against a Titan and get back up. Patrol the colonies, run the
+  Trials, raid the Court of Twelve, and prove humanity's might.</p>
+  <button class="btn" id="startBtn">Press Start</button>
+  <p class="small muted">Destiny-style redesign prototype · original text &amp; art · offline, single file</p>
+</section>
+
+<main id="app">
+  <header>
+    <div class="who"><div class="sigil"><span>⚔</span></div>
+      <div><h2 class="serif" id="heroName">KALLIAS</h2>
+      <div class="small muted">Warrior · Spartan Warrior · Level 30 · Acropolis Sanctuary</div></div>
+    </div>
+    <div class="currencies" id="currencies"></div>
+  </header>
+  <nav class="tabs" id="tabs"></nav>
+
+  <!-- CHARACTER -->
+  <section class="screen" id="scr-character">
+    <div class="charwrap">
+      <div class="panel"><h3>Weapons</h3><div id="weaponSlots"></div>
+        <h3 style="margin-top:18px">Memories</h3><div id="memories"></div></div>
+      <div class="panel herofig">
+        <div class="small muted" style="letter-spacing:.25em">POWER</div>
+        <div class="power" id="powerNum">—</div>
+        <svg viewBox="0 0 200 300" role="img" aria-label="Hero in bronze starship armour holding a spear, Oracle Shard at shoulder">
+          <defs><linearGradient id="arm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c9a45c"/><stop offset=".55" stop-color="#6e5a33"/><stop offset="1" stop-color="#2c3542"/></linearGradient></defs>
+          <circle cx="100" cy="150" r="118" fill="none" stroke="#d8b45a33"/>
+          <circle cx="100" cy="150" r="92" fill="none" stroke="#ffffff14"/>
+          <path d="M158 30 L166 52 L158 74 L150 52 Z" fill="#7fd4d9"/><circle cx="158" cy="52" r="4" fill="#0b0f16"/>
+          <path d="M100 38 l14 10 v18 l-14 10 -14-10 V48 Z" fill="url(#arm)"/>
+          <path d="M100 30 q22 4 24 26 l-10-6 q-14-8-28 0 l-10 6 q2-22 24-26Z" fill="#8a2f23"/>
+          <path d="M70 84 q30-14 60 0 l8 58 -20 10 -6 92 -16 4 -4-84 -4 84 -16-4 -6-92 -20-10Z" fill="url(#arm)"/>
+          <path d="M62 92 L30 150 l12 8 28-44Z M138 92 L168 138 l-10 10 -30-36Z" fill="#46536a"/>
+          <rect x="160" y="40" width="4" height="220" fill="#9aa3ad"/><path d="M162 18 l8 24 h-16Z" fill="#e8e4d8"/>
+          <path d="M84 96 h32 M82 116 h36 M84 136 h32" stroke="#d8b45a" stroke-width="3"/>
+          <circle cx="100" cy="106" r="7" fill="#7fd4d9"/>
+        </svg>
+        <div class="serif" style="letter-spacing:.2em">SPARTAN WARRIOR</div>
+        <p class="small muted" style="line-height:1.6">“The wall that walks.” Aegis Guard class ability ·
+        Super: <span class="gold">Phalanx of Dawn</span></p>
+        <div id="stats"></div>
+      </div>
+      <div class="panel"><h3>Armour</h3><div id="armourSlots"></div>
+        <h3 style="margin-top:18px">Subclass Abilities</h3><div id="abilities"></div></div>
+    </div>
+    <div class="panel" style="margin-top:16px"><h3>Classes &amp; Subclasses</h3>
+      <div class="grid g3" id="classCards"></div>
+      <p class="small muted">Subclass unlocks at Level 30; change later with a Respec Token. Special attacks unlock at Levels 5, 15, 25 and 30.</p>
+    </div>
+  </section>
+
+  <!-- DIRECTOR -->
+  <section class="screen" id="scr-director">
+    <div class="grid" style="grid-template-columns:1.6fr 1fr" id="dirGrid">
+      <div class="panel map" id="map"></div>
+      <div class="panel" id="destPanel"></div>
+    </div>
+    <div class="panel" style="margin-top:16px"><h3>Patrol — live prototype</h3>
+      <div class="row"><span>Energy <b class="gold" id="energyNum"></b></span>
+        <button class="btn small" id="patrolBtn">Launch Patrol (5 Energy)</button>
+        <button class="btn small" id="attackBtn" disabled>Attack</button>
+        <button class="btn small" id="superBtn" disabled>Super: Phalanx of Dawn</button>
+        <label class="small"><input type="checkbox" id="autoPatrol"> Auto-Patrol</label>
+        <button class="btn small" id="ambrosiaBtn">Drink Ambrosia</button></div>
+      <div id="enemyBox" style="margin:12px 0"></div>
+      <div id="log" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <!-- INVENTORY -->
+  <section class="screen" id="scr-inventory">
+    <div class="panel"><h3>Inventory</h3>
+      <div class="row" style="margin-bottom:14px">
+        <label class="small">Filter <select id="invFilter"><option value="">All gear</option><option>Weapon</option><option>Armour</option><option>Memory</option></select></label>
+        <span class="small muted">Click any item for its full detail card, perks and lore. Equip from the detail card to change your Power.</span></div>
+      <div class="grid g3" id="invGrid"></div>
+    </div>
+  </section>
+
+  <!-- QUESTS -->
+  <section class="screen" id="scr-quests">
+    <div class="grid g2">
+      <div class="panel"><h3>Quest Ledger</h3><div id="questList"></div></div>
+      <div class="panel"><h3>Bounties &amp; Missions</h3><div id="bountyList"></div>
+        <h3 style="margin-top:20px">Triumphs</h3>
+        <p class="small" style="line-height:1.7">64 Achievements · 31 Triumphs · 13 hidden Bobbleheads.
+        Titles earned: <span class="gold">Titanbreaker</span>, <span class="gold">First of the Phalanx</span>.</p></div>
+    </div>
+  </section>
+
+  <!-- ACTIVITIES -->
+  <section class="screen" id="scr-activities">
+    <div class="grid g3" id="activityGrid"></div>
+    <div class="panel" style="margin-top:16px"><h3>Titan World Bosses</h3><div id="bossList"></div></div>
+  </section>
+
+  <!-- CLAN -->
+  <section class="screen" id="scr-clan">
+    <div class="grid g2">
+      <div class="panel"><h3>Clan — The Bronze Phalanx</h3>
+        <div class="kv"><span>Members</span><b>87 / 100</b></div>
+        <div class="kv"><span>Clan level</span><b>6 · +10% XP buff</b></div>
+        <div class="kv"><span>Treasury</span><b>1,240,000 Gold</b></div>
+        <div class="kv"><span>Weekly engram</span><b>Patrol completions 412 / 500</b></div>
+        <div class="kv"><span>Next Clan War</span><b>Saturday — Thermopylae Pass</b></div>
+        <p class="small muted" style="line-height:1.7">Join a clan from Level 10. Emblem editor, ranks, clan chat,
+        shared buffs, treasury and Clan Wars. Vanguards are trusted player moderators.</p></div>
+      <div class="panel"><h3>Vendors — Acropolis Sanctuary</h3><div id="vendorList"></div></div>
+    </div>
+  </section>
+
+  <!-- SETTINGS -->
+  <section class="screen" id="scr-settings">
+    <div class="panel" style="max-width:640px"><h3>Settings</h3>
+      <div class="switch"><label>Music <input type="range" min="0" max="100" value="70"></label></div>
+      <div class="switch"><label>Effects <input type="range" min="0" max="100" value="80"></label></div>
+      <div class="switch"><label><input type="checkbox" checked> Colour-blind element icons</label></div>
+      <div class="switch"><label><input type="checkbox" checked> Show damage numbers</label></div>
+      <div class="switch"><label>Text size <select><option>Standard</option><option>Large</option><option>Extra large</option></select></label></div>
+      <p class="small muted" style="line-height:1.7">Prototype settings are illustrative. Full design — every menu,
+      submenu, system and mechanic — is in DESIGN.md beside this file.</p>
+      <button class="btn small" id="backTitle">Back to Title</button></div>
+  </section>
+
+  <footer>TITAN CONQUEST redesign prototype · Generation Season 4 · Energy refills over time; Ambrosia refills it now.<br>
+  Original fan redesign for Stephen — not affiliated with the live game or with Destiny/Bungie.</footer>
+</main>
+
+<div id="detail" role="dialog" aria-modal="true"><div class="box" id="detailBox"></div></div>
+
+<script>
+"use strict";
+const $=s=>document.querySelector(s);
+const state={energy:60,maxEnergy:100,gold:48250,drachma:320,emblems:145,shards:96,ambrosia:3,kills:0,superCharge:40,enemy:null,auto:false};
+const items=[
+{id:1,name:"Aegis of the First Wall",slot:"Chest",kind:"Armour",rarity:"Legendary",power:1812,icon:"🛡",element:"Physical",set:"SLAYER",desc:"Hoplite plate reforged with starship alloy. The shield-generator hums in a Phrygian mode.",perks:[["Bulwark","Blocking with Aegis Guard also shields nearby allies."],["Titan's Bane","+12% damage to Titan bosses."]],lore:"“Hold the pass.” — inscription, Thermopylae, 480 BC and 2378 AD."},
+{id:2,name:"Spear of the Dawn Patrol",slot:"Primary",kind:"Weapon",rarity:"Legendary",power:1810,icon:"🔱",element:"Bleed",set:"FIGHTER",desc:"A pulse-rifle built around a bronze spearhead. Every third hit opens a Bleed.",perks:[["Open Wound","Hits stack Bleed up to 5 times."],["Dawn Chorus","Kills refund Energy."]],lore:"The patrol that carried it never came home. The spear did."},
+{id:3,name:"Oracle's Third Eye",slot:"Helm",kind:"Armour",rarity:"Epic",power:1796,icon:"👁",element:"Lightning",set:"ORACLE",desc:"A circlet that whispers half a second into the future.",perks:[["Foresight","Dodge cooldown −20%."],["Static Crown","Melee hits chain Lightning."]],lore:"She saw the spear coming. She simply chose not to move."},
+{id:4,name:"Ember of Prometheus",slot:"Special",kind:"Weapon",rarity:"Mythical",power:1824,icon:"🔥",element:"Fire",set:"EVENT",desc:"A shotgun that fires stolen fire. The gods have filed a complaint.",perks:[["Stolen Fire","Kills ignite nearby enemies."],["Defiance","Bonus damage while outnumbered."]],lore:"He gave us fire once. We are keeping it this time."},
+{id:5,name:"Gauntlets of the Hundred Hands",slot:"Gauntlets",kind:"Armour",rarity:"Epic",power:1801,icon:"✊",element:"Poison",set:"RIOT",desc:"Each finger is a different poison. Do not shake hands.",perks:[["Venom Grip","Melee applies Poison."],["Momentum","Sprint speed after melee kill."]],lore:"Briareos signed the inside of the left cuff. All fifty signatures."},
+{id:6,name:"Greaves of the Long Road",slot:"Legs",kind:"Armour",rarity:"Rare",power:1788,icon:"🥾",element:"Frost",set:"THIEF",desc:"Courier greaves, frost-lined for the Saturn ring-runs.",perks:[["Sure Footing","No slow from Frost effects."],["Courier","Patrol rewards +5% Gold."]],lore:"Hermes does not walk. Neither, now, do you."},
+{id:7,name:"Banner-Cloak of the Phalanx",slot:"Class Item",kind:"Armour",rarity:"Legendary",power:1815,icon:"🚩",element:"Physical",set:"CLAN",desc:"Your clan's banner, worn into battle. It has never touched the ground.",perks:[["Rally","Allies near you gain damage resistance."],["Clan Pride","Clan buffs are 25% stronger."]],lore:"Eighty-seven names are stitched into the hem."},
+{id:8,name:"Memory of the First Storm",slot:"Memory",kind:"Memory",rarity:"Unique",power:0,icon:"◆",element:"Lightning",set:"—",desc:"A collectible Memory: +8% ability damage, +5% loot chance. One of three equippable Memories.",perks:[["Storm Memory","Ability damage +8%."],["Fortune","Loot chance +5%."]],lore:"Typhon remembers being weather. Now so do you."},
+{id:9,name:"Memory of the Golden Fleece",slot:"Memory",kind:"Memory",rarity:"Epic",power:0,icon:"◆",element:"Physical",set:"—",desc:"A collectible Memory: +10% Gold, +5% XP from Patrols and Explore.",perks:[["Gilded","Gold gains +10%."],["Seasoned","XP gains +5%."]],lore:"Jason's crew argued about the Fleece for years. It was a sail."},
+{id:10,name:"Hammer of the Forge-Heart",slot:"Heavy",kind:"Weapon",rarity:"Legendary",power:1808,icon:"🔨",element:"Fire",set:"SLAYER",desc:"Cyclops-forged. The head is a contained star, legally a tool.",perks:[["Meteor Slam","Heavy attacks leave burning ground."],["Forge-Heart","Kills build Super charge."]],lore:"Hephaestus charges by the hour. The invoice is still burning."},
+{id:11,name:"Veil of the Pythia",slot:"Helm",kind:"Armour",rarity:"Legendary",power:1805,icon:"🔮",element:"Fire",set:"ORACLE",desc:"Augur veil, smoke-woven. For when the future is on fire.",perks:[["Ashen Veil","Entering smoke grants invisibility."],["Prophecy","Explore Charisma rolls +10%."]],lore:"The smoke said yes. The smoke always says yes, eventually."},
+{id:12,name:"Tidecaller's Trident",slot:"Special",kind:"Weapon",rarity:"Epic",power:1799,icon:"🌊",element:"Frost",set:"SCHOLAR",desc:"Poseidon's spare. He has not noticed. Yet.",perks:[["Undertow","Hits slow enemies."],["Deep Scholar","Intellect +10 while equipped."]],lore:"The sea keeps what it is owed. This is a down payment."}
+];
+let equipped={Primary:2,Special:4,Heavy:10,Helm:3,Gauntlets:5,Chest:1,Legs:6,"Class Item":7};
+const stats=[["Strength",72],["Stamina",84],["Intellect",46],["Dexterity",63],["Charisma",55],["Luck",58]];
+const abilities=[["⚔","Spear Throw","Hurl a hard-light spear. Applies Bleed; precision kills refund Charge."],
+["🛡","Aegis Guard","Raise your hoplite shield. Blocks frontal damage; plant it as cover for allies."],
+["🚩","Rally Banner","Plant your banner: allies in radius gain damage resistance and faster Charge."],
+["◆","SUPER — Phalanx of Dawn","Summon a spectral phalanx that advances in formation, spearing everything in its lane."]];
+const classes=[
+["WARRIOR","The wall that walks.","Spartan Warrior · Blademaster · Gladiator","Weapon damage and Bleed. Aegis Guard shield. The best all-round gunplay in the game."],
+["AUGUR","I have already seen you lose.","Oracle · Pythia · Shaman","Intellect caster of Fire, Frost and Lightning. Prophetic Step blink. Fragile, devastating."],
+["GIANT","The mountain objects.","Cyclops · Hecatoncheires · Titan","Stamina tank with Poison and crowd control. Seismic Stomp. The highest health in the game."]];
+const destinations=[
+{name:"Earth",sub:"Greece Sanctuary",x:50,y:62,size:64,color:"radial-gradient(circle at 35% 35%,#7fb2d9,#274b73 65%,#12233a)",power:1600,boss:"Kratos — roaming",desc:"Humanity's fortress-home. The Acropolis Sanctuary social hub, Thermopylae Pass, Sunken Piraeus and the Delphi Ruins.",acts:["Patrol — Thermopylae","Explore — Delphi Ruins","Public Event — Titanfall"]},
+{name:"Moon",sub:"Mare Tranquillitatis",x:63,y:47,size:34,color:"radial-gradient(circle at 35% 35%,#e6e6e6,#8b8f96 65%,#3c4046)",power:1680,boss:"Hecate — coven mother",desc:"Low-gravity mining colonies haunted by Hecate's covens. Home of The Howling Dark dungeon.",acts:["Patrol — Mining Rigs","Trial — The Howling Dark","Lost Sector — Tranquillity Vault"]},
+{name:"Venus",sub:"Ishtar Coast",x:30,y:38,size:48,color:"radial-gradient(circle at 35% 35%,#f2c98a,#b97e3f 65%,#5c3a17)",power:1720,boss:"Aphrodite — war-gardener",desc:"Acid jungles and pleasure-gardens turned war-camps. Beautiful, corrosive, lethal.",acts:["Patrol — Gardens of Eros","Trial — The Gilded Maze","Public Event — Acid Bloom"]},
+{name:"Mars",sub:"Tharsis Arena",x:74,y:30,size:44,color:"radial-gradient(circle at 35% 35%,#e08a5a,#a34a24 65%,#4d1f0e)",power:1760,boss:"Ares — God of War",desc:"Ares' proving ground. Red deserts, arena pits, and the long road up Olympus Mons.",acts:["Patrol — Tharsis Flats","Trial — Wrath of Ares","Arena — Gladiator Clash"]},
+{name:"Saturn",sub:"The Ringworks",x:20,y:70,size:56,color:"radial-gradient(circle at 35% 35%,#e8d9ae,#a68d55 65%,#4c3f22)",power:1800,boss:"Cronus — Father Time",desc:"Ring stations and time-locked vaults. Cronus is stealing hours from the war effort.",acts:["Patrol — Ring Stations","Trial — Vault of Hours","Raid Prelude — The Stolen Hour"]},
+{name:"Olympus",sub:"Court of Twelve",x:50,y:14,size:52,color:"radial-gradient(circle at 35% 35%,#fff3d6,#c9a45c 55%,#5c4517)",power:1830,boss:"Zeus — King of Olympus",desc:"The citadel itself, returned from beyond charted space. Endgame only. The raid waits inside.",acts:["Raid — Court of Twelve","Explore — Gates of Olympus","World Boss — Zeus"]}];
+let selDest=0;
+const quests=[
+["The Challenge of Olympus","Campaign · Act III","Break Ares' siege of Tharsis and open the road to Olympus Mons.",62],
+["The Fall of Apollo","Story Chain","Apollo's chariot has crashed on the Moon. Recover its heart before Hecate does.",35],
+["An Exotic Argument","Exotic Quest","Forge a weapon the gods cannot ignore: 50 Titan kills, then face the Forge-Heart trial.",80],
+["Echoes of the Last Generation","Seasonal","Complete Generation Season 4 milestones to carry Echoes into Season 5.",45]];
+let bounties=[
+["Bounty: Titan Hunter","Defeat 10 enemies on Patrol. Reward: 40 Drachma + item.",0,10,40],
+["Bounty: Bleed Them Dry","Apply Bleed 25 times. Reward: 25 Drachma.",9,25,25],
+["Daily Mission: Public Defender","Complete 2 public events. Reward: Ambrosia ×1.",1,2,0],
+["Weekly Mission: Trial by Fire","Finish a featured Trial. Reward: Pinnacle gear.",0,1,0]];
+const activities=[
+["Campaign","The Challenge of Olympus","Multi-act story from the Acropolis to the Throne Approach. Legendary difficulty grants exclusive gear.","Power 1600+"],
+["Trials","3-Hero Strikes","Matchmade missions ending in a Titan warlord with shield phases and weak-point breaks.","Power 1720+"],
+["Raid","Court of Twelve","Six Heroes, four encounters inside Olympus. Weekly lockout, exclusive set and raid Unique.","Power 1830+"],
+["Arena PvP","Gladiator Clash","3v3 ranked and 6v6 Phalanx Control. Earn Titan Emblems for the Emblem Shop.","Any Power"],
+["Explore","Story-Quests","Choose-your-own-path missions. Class-specific choices; Charisma and Luck rolls; failure can still grant XP.","Costs Energy"],
+["Patrol","Free-Roam","Beacon tasks, public events and roaming Titans. Auto-Patrol keeps fighting while you manage menus.","Costs Energy"]];
+const bosses=[["Zeus","Olympus","Resists Lightning · weak to Bleed","Drops: Memory of the First Storm"],
+["Poseidon","Venus coast","Resists Frost · weak to Lightning","Drops: Tidecaller's Trident"],
+["Hades","The Moon","Resists Poison · weak to Fire","Drops: Veil of the Unseen"],
+["Cronus","Saturn","Resists Physical · weak to Frost","Drops: Hourglass of Stolen Time"],
+["Typhon","Earth","Resists Fire · weak to Poison","Drops: Heart of the Storm"]];
+const vendors=[["Bounty Tracker","Daily bounties for Drachma and items."],["Codebreaker","Decodes encrypted engrams into gear."],
+["Emblem Shop","Arena gear for Titan Emblems."],["Gunsmith","Weapon focusing, mods and ornaments."],
+["Memory Keeper","Memory codex, exchange and lore."],["Clan Herald","Clan engrams, banners and war scheduling."]];
+const enemies=[["Titan Thrall",120],["Olympian Hoplite",180],["Storm Harpy",95],["Bronze Minotaur",260],["Ares' Champion",340]];
+
+function fmt(n){return n.toLocaleString("en-US")}
+function renderCurrencies(){
+ $("#currencies").innerHTML=[["Gold",state.gold],["Drachma",state.drachma],["Emblems",state.emblems],
+ ["Shards",state.shards],["Ambrosia",state.ambrosia],["Energy",state.energy+"/"+state.maxEnergy]]
+ .map(c=>`<span class="cur">${c[0]} <b>${typeof c[1]==="number"?fmt(c[1]):c[1]}</b></span>`).join("");
+ $("#energyNum").textContent=state.energy+"/"+state.maxEnergy;
+}
+function slotHTML(it){return `<button class="slot r-${it.rarity}" data-item="${it.id}"><span class="ic">${it.icon}</span>
+ <span><span class="nm">${it.name}</span><br><span class="mt">${it.slot} · ${it.rarity} · ${it.element}</span></span>
+ <span class="pw">${it.power||"—"}</span></button>`}
+function renderCharacter(){
+ const byId=id=>items.find(i=>i.id===id);
+ $("#weaponSlots").innerHTML=["Primary","Special","Heavy"].map(s=>slotHTML(byId(equipped[s]))).join("");
+ $("#armourSlots").innerHTML=["Helm","Gauntlets","Chest","Legs","Class Item"].map(s=>slotHTML(byId(equipped[s]))).join("");
+ $("#memories").innerHTML=items.filter(i=>i.kind==="Memory").map(slotHTML).join("");
+ const pw=Object.values(equipped).map(id=>byId(id).power);
+ $("#powerNum").textContent=Math.round(pw.reduce((a,b)=>a+b,0)/pw.length);
+ $("#stats").innerHTML=stats.map(s=>`<div class="stat"><div class="lab"><span>${s[0]}</span><span>${s[1]} <span class="pips">${"◆".repeat(Math.floor(s[1]/10))}</span></span></div><div class="bar"><i style="width:${s[1]}%"></i></div></div>`).join("");
+ $("#abilities").innerHTML=abilities.map(a=>`<div class="ability"><div class="dia"><span>${a[0]}</span></div><div><h4>${a[1]}</h4><p>${a[2]}</p></div></div>`).join("");
+ $("#classCards").innerHTML=classes.map(c=>`<div class="card"><div class="small gold" style="letter-spacing:.25em">${c[0]}</div>
+   <h4 class="serif">“${c[1]}”</h4><p><b>${c[2]}</b></p><p>${c[3]}</p></div>`).join("");
+ bindItems();
+}
+function renderDirector(){
+ const map=$("#map");
+ map.innerHTML=[150,260,380].map(s=>`<div class="orbit" style="width:${s}px;height:${s}px"></div>`).join("")+
+  destinations.map((d,i)=>`<button class="planet ${i===selDest?"sel":""}" data-dest="${i}" style="left:${d.x}%;top:${d.y}%">
+   <span class="orb" style="width:${d.size}px;height:${d.size}px;background:${d.color}"></span>
+   <span class="pn">◆ ${d.name}</span></button>`).join("");
+ map.querySelectorAll("[data-dest]").forEach(b=>b.onclick=()=>{selDest=+b.dataset.dest;renderDirector()});
+ const d=destinations[selDest];
+ $("#destPanel").innerHTML=`<div class="small gold" style="letter-spacing:.25em">◆ DESTINATION</div>
+  <h3 class="serif" style="font-size:1.6rem;margin:.2em 0">${d.name}</h3><div class="muted">${d.sub}</div>
+  <p style="line-height:1.65;color:#c9cfd6">${d.desc}</p>
+  <div class="kv"><span>Recommended Power</span><b>${d.power}</b></div>
+  <div class="kv"><span>Titan boss</span><b>${d.boss}</b></div>
+  <div style="margin:12px 0">${d.acts.map(a=>`<span class="tag">${a}</span>`).join("")}</div>
+  <button class="btn small" onclick="document.getElementById('patrolBtn').scrollIntoView({behavior:'smooth'})">Patrol ${d.name} ↓</button>`;
+}
+function renderInventory(){
+ const f=$("#invFilter").value;
+ $("#invGrid").innerHTML=items.filter(i=>!f||i.kind===f).map(i=>
+  `<button class="card" data-item="${i.id}" style="border-left:4px solid ${{Common:"#b8b8b8",Uncommon:"#5fae5f",Rare:"#4a86c8",Epic:"#9b59c9",Legendary:"#d8b45a",Mythical:"#e0532f",Unique:"#fff3d6"}[i.rarity]}">
+   <div style="font-size:1.6rem">${i.icon}</div><h4>${i.name}</h4>
+   <div class="small muted">${i.slot} · ${i.rarity} · ${i.element}${i.power?" · Power "+i.power:""}${equipped[i.slot]===i.id?" · <span class=gold>EQUIPPED</span>":""}</div>
+   <p>${i.desc}</p></button>`).join("");
+ bindItems();
+}
+function openItem(id){
+ const i=items.find(x=>x.id===id); if(!i)return;
+ $("#detailBox").innerHTML=`<div class="small gold" style="letter-spacing:.25em">${i.rarity.toUpperCase()} ${i.slot.toUpperCase()} · ${i.element.toUpperCase()}${i.set!=="—"?" · "+i.set+" SET":""}</div>
+  <h3 class="serif">${i.icon} ${i.name}</h3>
+  ${i.power?`<div class="power" style="font-size:2rem">${i.power} <span class="small muted">POWER</span></div>`:""}
+  <p style="line-height:1.65;color:#c9cfd6">${i.desc}</p>
+  ${i.perks.map(p=>`<div class="perk"><b>${p[0]}</b><span>${p[1]}</span></div>`).join("")}
+  <p class="lore">${i.lore}</p>
+  <div class="row">${i.kind!=="Memory"&&equipped[i.slot]!==i.id?`<button class="btn small" id="equipBtn">Equip</button>`:""}
+  <button class="btn small" id="closeDetail">Close</button></div>`;
+ $("#detail").classList.add("open");
+ $("#closeDetail").onclick=()=>$("#detail").classList.remove("open");
+ const eq=$("#equipBtn"); if(eq)eq.onclick=()=>{equipped[i.slot]=i.id;$("#detail").classList.remove("open");renderCharacter();renderInventory();log(`Equipped <b>${i.name}</b>. Power recalculated.`,"loot")};
+}
+function bindItems(){document.querySelectorAll("[data-item]").forEach(b=>b.onclick=()=>openItem(+b.dataset.item))}
+function renderQuests(){
+ $("#questList").innerHTML=quests.map(q=>`<div class="card" style="margin-bottom:12px;cursor:default">
+  <div class="small gold" style="letter-spacing:.2em">${q[1].toUpperCase()}</div><h4>${q[0]}</h4><p>${q[2]}</p>
+  <div class="progress"><i style="width:${q[3]}%"></i></div><div class="small muted">${q[3]}% complete · ◆ tracked on HUD</div></div>`).join("");
+ $("#bountyList").innerHTML=bounties.map((b,i)=>`<div class="card" style="margin-bottom:12px;cursor:default">
+  <h4>${b[0]}</h4><p>${b[1]}</p><div class="progress"><i style="width:${Math.min(100,b[2]/b[3]*100)}%"></i></div>
+  <div class="row"><span class="small muted">${b[2]} / ${b[3]}</span>
+  ${b[2]>=b[3]?`<button class="btn small" data-claim="${i}">Claim</button>`:""}</div></div>`).join("");
+ document.querySelectorAll("[data-claim]").forEach(btn=>btn.onclick=()=>{
+   const b=bounties[+btn.dataset.claim]; if(b[4])state.drachma+=b[4]; else state.ambrosia++;
+   bounties.splice(+btn.dataset.claim,1); renderQuests(); renderCurrencies();
+   log(`Bounty claimed: <b>${b[0]}</b>.`,"loot");});
+}
+function renderActivities(){
+ $("#activityGrid").innerHTML=activities.map(a=>`<div class="card" style="cursor:default">
+  <div class="small gold" style="letter-spacing:.25em">${a[0].toUpperCase()}</div><h4 class="serif">${a[1]}</h4>
+  <p>${a[2]}</p><span class="tag">${a[3]}</span></div>`).join("");
+ $("#bossList").innerHTML=bosses.map(b=>`<div class="kv"><span><b style="color:#e8e4d8">${b[0]}</b> · ${b[1]}</span><span>${b[2]} · <span class="gold">${b[3]}</span></span></div>`).join("");
+ $("#vendorList").innerHTML=vendors.map(v=>`<div class="kv"><span><b style="color:#e8e4d8">${v[0]}</b></span><span style="text-align:right">${v[1]}</span></div>`).join("");
+}
+function log(msg,cls){const el=$("#log");el.innerHTML+=`<div class="${cls||""}">◆ ${msg}</div>`;el.scrollTop=el.scrollHeight}
+function spawnEnemy(){
+ const e=enemies[Math.floor(Math.random()*enemies.length)];
+ state.enemy={name:e[0],hp:e[1],max:e[1]};
+ $("#enemyBox").innerHTML=`<b class="serif" style="letter-spacing:.15em">${e[0].toUpperCase()}</b> — ${destinations[selDest].name}
+  <div class="progress"><i id="enemyHp" style="width:100%;background:#e0532f"></i></div>
+  <span class="small muted" id="enemyHpNum">${e[1]} / ${e[1]} HP</span>`;
+ $("#attackBtn").disabled=false; updateSuper();
+ log(`A <b>${e[0]}</b> blocks the patrol route on ${destinations[selDest].name}.`);
+}
+function updateSuper(){$("#superBtn").disabled=!(state.enemy&&state.superCharge>=100);
+ $("#superBtn").textContent=`Super: Phalanx of Dawn (${Math.min(100,state.superCharge)}%)`}
+function hit(dmg,label){
+ if(!state.enemy)return;
+ const crit=Math.random()<0.25; if(crit)dmg=Math.round(dmg*1.8);
+ state.enemy.hp-=dmg; state.superCharge=Math.min(100,state.superCharge+14);
+ log(`${label} hits <b>${state.enemy.name}</b> for <b>${dmg}</b>${crit?" — CRITICAL":""} ${crit?"◆":""}`,crit?"crit":"");
+ if(state.enemy.hp<=0){
+   state.kills++; const g=40+Math.floor(Math.random()*120); state.gold+=g;
+   log(`<b>${state.enemy.name}</b> falls. +${g} Gold, +XP. Kills this session: ${state.kills}.`,"loot");
+   if(Math.random()<0.3){state.shards+=2;log("Loot: Titan Shards ×2 (dismantle fodder).","loot")}
+   if(bounties[0]&&bounties[0][0].includes("Titan Hunter")){bounties[0][2]=Math.min(bounties[0][3],bounties[0][2]+1);renderQuests()}
+   state.enemy=null;$("#attackBtn").disabled=true;$("#enemyBox").innerHTML="";
+   if(state.auto&&state.energy>=5){setTimeout(launchPatrol,600)}
+ }else{
+   $("#enemyHp").style.width=(state.enemy.hp/state.enemy.max*100)+"%";
+   $("#enemyHpNum").textContent=`${state.enemy.hp} / ${state.enemy.max} HP`;
+   const back=5+Math.floor(Math.random()*16);
+   log(`${state.enemy.name} strikes back for ${back}. Your Oracle Shard steadies you.`,"hurt");
+ }
+ renderCurrencies(); updateSuper();
+}
+function launchPatrol(){
+ if(state.enemy){log("Finish the current fight first.");return}
+ if(state.energy<5){log("Not enough Energy. Drink Ambrosia or wait for refill.","hurt");state.auto=false;$("#autoPatrol").checked=false;return}
+ state.energy-=5; renderCurrencies(); spawnEnemy();
+}
+$("#patrolBtn").onclick=launchPatrol;
+$("#attackBtn").onclick=()=>hit(38+Math.floor(Math.random()*40),"Spear of the Dawn Patrol");
+$("#superBtn").onclick=()=>{state.superCharge=0;log("<b>PHALANX OF DAWN!</b> A spectral phalanx advances.","crit");hit(220,"The phalanx")};
+$("#ambrosiaBtn").onclick=()=>{if(state.ambrosia>0){state.ambrosia--;state.energy=Math.min(state.maxEnergy,state.energy+40);log("Ambrosia drunk. Energy +40.","loot")}else log("No Ambrosia left. The Bounty Tracker sells more.","hurt");renderCurrencies()};
+$("#autoPatrol").onchange=e=>{state.auto=e.target.checked;if(state.auto&&!state.enemy)launchPatrol();
+ if(state.auto){const iv=setInterval(()=>{if(!state.auto){clearInterval(iv);return}if(state.enemy)hit(38+Math.floor(Math.random()*40),"Auto-Patrol spear")},1100)}};
+$("#invFilter").onchange=renderInventory;
+$("#detail").addEventListener("click",e=>{if(e.target.id==="detail")e.target.classList.remove("open")});
+const tabs=[["character","Character"],["director","Director"],["inventory","Inventory"],["quests","Quests"],["activities","Activities"],["clan","Clan"],["settings","Settings"]];
+$("#tabs").innerHTML=tabs.map((t,i)=>`<button data-tab="${t[0]}" class="${i===0?"active":""}">${t[1]}</button>`).join("");
+document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{
+ document.querySelectorAll("[data-tab]").forEach(x=>x.classList.toggle("active",x===b));
+ document.querySelectorAll(".screen").forEach(s=>s.classList.toggle("active",s.id==="scr-"+b.dataset.tab));
+ window.scrollTo({top:0,behavior:"smooth"});});
+$("#scr-character").classList.add("active");
+function fitDirector(){ $("#dirGrid").style.gridTemplateColumns=window.innerWidth<900?"1fr":"1.6fr 1fr"; }
+window.addEventListener("resize",fitDirector); fitDirector();
+$("#startBtn").onclick=()=>{$("#title").style.display="none";$("#app").style.display="block";
+ log("Welcome to the Acropolis Sanctuary, Kallias. Your Oracle Shard hums: “The gods are watching. Make it worth their while.”");
+ log("Open the <b>Director</b> to choose a destination and launch a Patrol.");};
+$("#backTitle").onclick=()=>{$("#app").style.display="none";$("#title").style.display="flex"};
+setInterval(()=>{if(state.energy<state.maxEnergy){state.energy++;renderCurrencies()}},20000);
+renderCurrencies();renderCharacter();renderDirector();renderInventory();renderQuests();renderActivities();updateSuper();
+</script></body></html>
