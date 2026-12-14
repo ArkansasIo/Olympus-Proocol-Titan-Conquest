@@ -1,0 +1,2 @@
+/* Rewritten missing webfonts: system serif stack, no external requests. */
+body{font-family:Georgia,'Times New Roman',serif}h1,h2{font-family:Georgia,serif;letter-spacing:.08em}
