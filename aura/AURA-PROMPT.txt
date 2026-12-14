@@ -1,0 +1,15 @@
+This is Olympus Protocol: Titan Conquest, Build 6 (v0.6.0-prealpha.6), a Destiny-inspired myth sci-fi RPG by Ninefold Forge (Creator & Executive Producer: Stephen), powered by Worldroot Engine.
+
+The attached index.html is the complete current playable game and docs/DESIGN.md is the design document. Set this up as my Aura Slice exactly as-is first: same title flow (Start -> Online/Offline -> Destinations Earth to Olympus -> New Game/New Game+/Continue/Load/Options/Credits), same systems, same saves behavior (browser storage), same credits.
+
+Non-negotiable rules:
+- Every New Game / new character starts at Level 1 with 0 XP and starter gear. Only New Game+ carries level and gear.
+- 9 races, 18 classes, 54 specializations, levels 1-720, Item Level and Combat Power.
+- 12 equipment slots (Helm, Shoulders, Chest, Gloves, Belt, Legs, Boots, Main Hand, Off Hand, Amulet, Ring I, Ring II), 2 relic slots, 1 artifact slot with active combat power, Great Sigil + Charms pouch with set bonuses.
+- Backpack + 4 inventory bags, Bank (per character), Vault (account-wide).
+- Universe: 6 galaxies, 48 systems, 250 planets/bodies, 417 moons, 90 dungeons/raids, 432-entry Armoury, Nemesis system, talents, professions, rifts/gates/Abyss, boons, Skill Cores, achievements, fast travel, cron job systems.
+- Original names/art/lore only - never copy Destiny, Diablo, WoW or Titan Conquest assets.
+- Online/social systems are local simulations for now; label them honestly.
+- Must fit one screen on phone, iPad portrait/landscape and desktop with no overlap or page scrolling.
+
+After setup, playtest it, fix any errors, and give me the share link. Then wait for my next build direction.

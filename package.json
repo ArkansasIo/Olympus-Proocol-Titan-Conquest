@@ -1,0 +1,12 @@
+{
+  "name": "olympus-protocol-titan-conquest",
+  "version": "0.6.0-prealpha.6",
+  "private": true,
+  "description": "Olympus Protocol: Titan Conquest - full game source (client, server, database, config, cron)",
+  "scripts": {
+    "start": "node server/server.js",
+    "cron": "node cron/cron.js",
+    "cron:once": "node cron/cron.js --once",
+    "test": "node tests/smoke.test.js"
+  }
+}

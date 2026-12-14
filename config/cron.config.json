@@ -1,0 +1,81 @@
+{
+  "resetHour": 5,
+  "jobs": [
+    {
+      "id": "energy",
+      "expr": "*/1 * * * *",
+      "enabled": true
+    },
+    {
+      "id": "autosave",
+      "expr": "*/5 * * * *",
+      "enabled": true
+    },
+    {
+      "id": "market",
+      "expr": "*/15 * * * *",
+      "enabled": true
+    },
+    {
+      "id": "gathering",
+      "expr": "*/20 * * * *",
+      "enabled": true
+    },
+    {
+      "id": "city",
+      "expr": "*/30 * * * *",
+      "enabled": true
+    },
+    {
+      "id": "rifts",
+      "expr": "0 * * * *",
+      "enabled": true
+    },
+    {
+      "id": "offline-earnings",
+      "expr": "0 * * * *",
+      "enabled": true,
+      "capHours": 12
+    },
+    {
+      "id": "nemesis",
+      "expr": "0 */2 * * *",
+      "enabled": true
+    },
+    {
+      "id": "world-boss",
+      "expr": "0 */4 * * *",
+      "enabled": true
+    },
+    {
+      "id": "vendor",
+      "expr": "0 */6 * * *",
+      "enabled": true
+    },
+    {
+      "id": "events",
+      "expr": "0 */8 * * *",
+      "enabled": true
+    },
+    {
+      "id": "clan-season",
+      "expr": "0 */12 * * *",
+      "enabled": true
+    },
+    {
+      "id": "daily-reset",
+      "expr": "0 5 * * *",
+      "enabled": true
+    },
+    {
+      "id": "mail-cleanup",
+      "expr": "0 3 * * *",
+      "enabled": true
+    },
+    {
+      "id": "weekly-reset",
+      "expr": "0 5 * * 1",
+      "enabled": true
+    }
+  ]
+}

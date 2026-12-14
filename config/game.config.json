@@ -1,0 +1,18 @@
+{
+  "game": "Olympus Protocol: Titan Conquest",
+  "version": "0.6.0-prealpha.6",
+  "build": 6,
+  "codename": "Twelvefold Reliquary",
+  "studio": "Ninefold Forge",
+  "engine": "Worldroot Engine",
+  "creator": "Stephen",
+  "newGameLevel": 1,
+  "maxLevel": 720,
+  "races": 9,
+  "classes": 18,
+  "specializations": 54,
+  "equipmentSlots": 12,
+  "relicSlots": 2,
+  "artifactSlots": 1,
+  "onlineMode": "local-simulation"
+}

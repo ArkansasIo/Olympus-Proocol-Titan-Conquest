@@ -1,0 +1,169 @@
+{
+  "project": "Olympus Protocol: Titan Conquest",
+  "build": 6,
+  "version": "v0.6.0-prealpha.6",
+  "files": [
+    {
+      "path": ".gitignore",
+      "bytes": 41,
+      "sha256": "20840db87244023bab8e2eb4dd9be7abaa38c58c77f17c9070166240051e43ec"
+    },
+    {
+      "path": "README.md",
+      "bytes": 2580,
+      "sha256": "7431cefc73c6483a908b6dfaba9628342c7afaceea56689c4529033cf8ddb441"
+    },
+    {
+      "path": "SOURCE.md",
+      "bytes": 1421,
+      "sha256": "eabd717f4ceba6acb9a1e04370b2f951ee2f2e86c8c2035ca390b2d62c78171d"
+    },
+    {
+      "path": "package.json",
+      "bytes": 387,
+      "sha256": "7ced683ac9c97960081ea6afa5220f7d0c71755adf0df2f64ae21ce589284e11"
+    },
+    {
+      "path": "client/dist-index.html",
+      "bytes": 1166592,
+      "sha256": "e599255fbea8d0f5e6f912764ec644f1218f81c419b1fb0c5e09a4f064755513"
+    },
+    {
+      "path": "client/index.html",
+      "bytes": 676,
+      "sha256": "c2ab9eaf0c92d5002c5fa56c141f004bd5d286cdbd345e9d8da548960073806a"
+    },
+    {
+      "path": "client/src/game.js",
+      "bytes": 817817,
+      "sha256": "ed76d41d4e182bfa6271ab5589a12de973008e1c44dacfae0622338af2578ae9"
+    },
+    {
+      "path": "client/src/styles.css",
+      "bytes": 720,
+      "sha256": "e8095da63e0954806b5377b477aac81c194dac950b190a12e5fe4569f816a7b3"
+    },
+    {
+      "path": "server/server.js",
+      "bytes": 2432,
+      "sha256": "135c61dac25a9d7470ef9f2682a2bfa946461cccc529e75aa39aa071b7259aaf"
+    },
+    {
+      "path": "database/db.json",
+      "bytes": 126,
+      "sha256": "d9e28ae10b61d3646e24bddfc29e9eb6da868c9334c10e12dfa7029a291d0d4b"
+    },
+    {
+      "path": "database/schema.sql",
+      "bytes": 730,
+      "sha256": "157f93e5ee296107a6f7129ff4a81c137291af0ee62db4772ffd9364fecd4dc2"
+    },
+    {
+      "path": "config/cron.config.json",
+      "bytes": 1381,
+      "sha256": "e67775641b2342136b60c9c27449147294086c7dcf1d55706c3a51214761facd"
+    },
+    {
+      "path": "config/game.config.json",
+      "bytes": 416,
+      "sha256": "d476be086553932285ec6c88322b73bc6fb663c302aa544df9d84f7d44f952d5"
+    },
+    {
+      "path": "config/server.config.json",
+      "bytes": 109,
+      "sha256": "f48b48d853697b66a55749392fe106d3d77cb0b3bfcbc6253527da0d3c187b0e"
+    },
+    {
+      "path": "cron/cron.js",
+      "bytes": 1556,
+      "sha256": "dd0da65b55361a04fae824e5b967d8327aa68d0bc1290a24e5e526cc7c0f17f6"
+    },
+    {
+      "path": "docs/DESIGN.md",
+      "bytes": 22419,
+      "sha256": "985b5816db407fd8f264fdaf6295afa19b984730bbbb69f7cac2fe48248ec2b8"
+    },
+    {
+      "path": "aura/AURA-PROMPT.txt",
+      "bytes": 1676,
+      "sha256": "b5ac89bc1af995d2c282d3cef20e16fd4310ad9cf48949638a7bb37ae2769230"
+    },
+    {
+      "path": "aura/AURA-SETUP.md",
+      "bytes": 1633,
+      "sha256": "40723ce3e0db4f4d1a33a39dd974f070276713f29117b6550df0d93b9d03cb3e"
+    },
+    {
+      "path": "screenshots/01-title-desktop.png",
+      "bytes": 189454,
+      "sha256": "24999ffc6490bf205d6aca4b57cab905b8459a10015da1a83634908289188a88"
+    },
+    {
+      "path": "screenshots/02-character-desktop.png",
+      "bytes": 294104,
+      "sha256": "24be97d115985f278f7e94642f7f1ae920cf7ea1cf9c0bc0675a7c2ad0230a0c"
+    },
+    {
+      "path": "screenshots/03-activities-desktop.png",
+      "bytes": 233897,
+      "sha256": "8c6914628dca871b28eaa74c397c19e52967e8d35a96225d7d28d90573feddf2"
+    },
+    {
+      "path": "screenshots/03-clan-desktop.png",
+      "bytes": 190115,
+      "sha256": "d8a84c03fc82e1bfc41b59c5e195c2c1c5723ec76ba01c84955137805dc3a1c5"
+    },
+    {
+      "path": "screenshots/03-director-desktop.png",
+      "bytes": 392731,
+      "sha256": "7dba313599f7e624f5dd589612877ae365f0833d2c0ae85f56083afb125467ba"
+    },
+    {
+      "path": "screenshots/03-inventory-desktop.png",
+      "bytes": 282250,
+      "sha256": "f54fbd7a30efaa1c16b87803f0209898bf248275b2c1c359881ed6ef97ceb54c"
+    },
+    {
+      "path": "screenshots/03-quests-desktop.png",
+      "bytes": 225462,
+      "sha256": "1e9d90f38ce6fad9dbd531d1d5df7e3ebebe98be44fbc9f3da9c3cb0aa29d40f"
+    },
+    {
+      "path": "screenshots/03-settings-desktop.png",
+      "bytes": 157390,
+      "sha256": "4c7629d4e423c3f2b0ee1a0e90f81fa045123d17b552f7d3cef3f464460c80cf"
+    },
+    {
+      "path": "screenshots/04-item-detail-desktop.png",
+      "bytes": 168868,
+      "sha256": "26796d6de9a5884cfb1f347bf18dd15da0dc737909923de3f94d3d2ba2e05742"
+    },
+    {
+      "path": "screenshots/05-character-mobile.png",
+      "bytes": 243766,
+      "sha256": "46975039ca6381d5ad3e439dbb5b2bb895a8a6d20ce5a7f16647fc36156f4894"
+    },
+    {
+      "path": "screenshots/06-director-mobile.png",
+      "bytes": 219381,
+      "sha256": "2cf6760256057515e18f75e7ece386fc596c95c91356e2d30441a183099ec47f"
+    },
+    {
+      "path": "screenshots/07-character-ipad.png",
+      "bytes": 263440,
+      "sha256": "aa2373d00ff0c8147e73c6509b8984ae5c30029f550fa423e9d4f738544a082a"
+    },
+    {
+      "path": "tests/smoke.test.js",
+      "bytes": 695,
+      "sha256": "da122eb033efe04efb6b9eb91da48692cf8e87b0b8487b3bc238e9d397f94df7"
+    },
+    {
+      "path": "tools/build-single-file.js",
+      "bytes": 245,
+      "sha256": "21760e0f80b97cc8fe7afbae70f519d6af3e387a0b85bb2653b16643108892a5"
+    }
+  ],
+  "file_count": 32,
+  "total_bytes": 4884510
+}
