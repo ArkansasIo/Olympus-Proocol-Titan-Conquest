@@ -8,7 +8,7 @@ A Destiny-inspired myth sci-fi action RPG set in 2378, when the Olympian gods re
 - **Studio:** Ninefold Forge
 - **Engine:** Worldroot Engine
 - **Current build:** v0.6.0-prealpha.6 · Build 6 "Twelvefold Reliquary"
-- **Play in the browser:** https://muse.ai/s/olympus-protocol-titan-conquest-xvxi718xmxjldxdd/YFPiYFXU5rAccrR64IQj06O-V_o5DnMDAwvAFATVnl0
+- **Play in the browser:** https://olympus-proocol-titan-conquest-gp3b--preview.freemilk.app · https://arkansio.github.io/Olympus-Proocol-Titan-Conquest/ · Muse build: https://muse.ai/s/olympus-protocol-titan-conquest-xvxi718xmxjldxdd/YFPiYFXU5rAccrR64IQj06O-V_o5DnMDAwvAFATVnl0
 
 > Pre-alpha. Single-player vs AI. Online, chat, market, and leaderboards are local simulations until a real server exists. All art, music, names, and text in this project are original.
 
@@ -30,8 +30,12 @@ A Destiny-inspired myth sci-fi action RPG set in 2378, when the Olympian gods re
 ## Repository contents
 
 - `docs/DESIGN.md` — the original game design document
+- `index.html` — the playable Build 6 game as one self-contained page (also what GitHub Pages serves)
+- `client/dist-index.html` — the same single-file build, next to the client source layout
+- `client/index.html` — the client entry the server opens; it loads the single-file build at the repo root
+- `client/src/game.js`, `client/src/styles.css` — the game code and styles in source form (the bundle has no mount call of its own: the playable entry is `index.html`)
 - `prototype/index.html` — the first self-contained offline prototype (open it in any browser)
-- `game/index.html` — the full playable game (Build 4, Web). Open it in any browser; saves are stored in your browser (localStorage).
+- `game/index.html` — the full playable game (Build 6, Web). Open it in any browser; saves are stored in your browser (localStorage).
 
 ## Credits
 

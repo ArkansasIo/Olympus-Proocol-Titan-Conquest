@@ -10,8 +10,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 2580,
-      "sha256": "7431cefc73c6483a908b6dfaba9628342c7afaceea56689c4529033cf8ddb441"
+      "bytes": 3198,
+      "sha256": "188b513bf3005a209878ad218f5d7faf0369a0855d9790b1b9ade18870734b5a"
     },
     {
       "path": "SOURCE.md",
@@ -30,8 +30,8 @@
     },
     {
       "path": "client/index.html",
-      "bytes": 676,
-      "sha256": "c2ab9eaf0c92d5002c5fa56c141f004bd5d286cdbd345e9d8da548960073806a"
+      "bytes": 761,
+      "sha256": "c8070041812d4cbdd26b8f805509df6a93625944a2096fe0cfe30d7f7458f5a3"
     },
     {
       "path": "client/src/game.js",
@@ -165,5 +165,5 @@
     }
   ],
   "file_count": 32,
-  "total_bytes": 4884510
+  "total_bytes": 4885213
 }
